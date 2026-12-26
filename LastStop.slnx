@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/LastStop.Core/LastStop.Core.csproj" />
+  <Project Path="src/LastStop/LastStop.csproj" />
+  <Project Path="tests/LastStop.Core.Tests/LastStop.Core.Tests.csproj" />
+</Solution>

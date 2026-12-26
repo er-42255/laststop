@@ -1,0 +1,26 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);NU1507;NETSDK1201;PRI257;CS0618</NoWarn>
+    <ApplicationTitle>LastStop</ApplicationTitle>
+    <ApplicationId>app.laststop</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationPublisher>LastStop</ApplicationPublisher>
+    <Description>Every dish is a train. They all arrive at dinner.</Description>
+    <UnoFeatures>Skia;Mvvm;</UnoFeatures>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LastStop.Core\LastStop.Core.csproj" />
+    <!-- Text drawn on a canvas needs the fonts as streams. -->
+    <EmbeddedResource Include="Assets\Fonts\*.ttf" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-browserwasm'">
+    <EmbeddedResource Include="Platforms\WebAssembly\WasmScripts\laststop.js" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,106 @@
+<Application x:Class="LastStop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedTheme="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+      </ResourceDictionary.MergedDictionaries>
+
+      <Color x:Key="SystemAccentColor">#0B4DA2</Color>
+      <Color x:Key="SystemAccentColorLight1">#1F62B8</Color>
+      <Color x:Key="SystemAccentColorLight2">#3F7FCF</Color>
+      <Color x:Key="SystemAccentColorLight3">#7FACE3</Color>
+      <Color x:Key="SystemAccentColorDark1">#0B4DA2</Color>
+      <Color x:Key="SystemAccentColorDark2">#083B7D</Color>
+      <Color x:Key="SystemAccentColorDark3">#052A5A</Color>
+
+      <SolidColorBrush x:Key="Paper" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Ink" Color="#141618" />
+      <SolidColorBrush x:Key="Grey" Color="#5B656E" />
+      <SolidColorBrush x:Key="Rule" Color="#DDE2E6" />
+      <SolidColorBrush x:Key="Red" Color="#C81E15" />
+      <SolidColorBrush x:Key="OnSign" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="OnSignSoft" Color="#C4CBD1" />
+      <SolidColorBrush x:Key="Amber" Color="#FFC72C" />
+
+      <FontFamily x:Key="BlackFont">ms-appx:///Assets/Fonts/Overpass-Black.ttf#Overpass Black</FontFamily>
+      <FontFamily x:Key="StrongFont">ms-appx:///Assets/Fonts/Overpass-Bold.ttf#Overpass</FontFamily>
+      <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Assets/Fonts/Overpass-Regular.ttf#Overpass</FontFamily>
+      <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+
+      <Style x:Key="Big" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource BlackFont}" />
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <Style x:Key="Strong" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource StrongFont}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <Style x:Key="Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource ContentControlThemeFontFamily}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="LineHeight" Value="21" />
+        <Setter Property="Foreground" Value="{StaticResource Grey}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+      </Style>
+      <Style x:Key="Plain" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="#E8ECEF" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        <Setter Property="FontFamily" Value="{StaticResource StrongFont}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Padding" Value="14,10,14,8" />
+        <Setter Property="MinHeight" Value="40" />
+      </Style>
+      <Style x:Key="OnBlack" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="#33383D" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{StaticResource OnSign}" />
+        <Setter Property="FontFamily" Value="{StaticResource StrongFont}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="16,11,16,9" />
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="RequestedTheme" Value="Dark" />
+      </Style>
+      <Style x:Key="Go" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="FontFamily" Value="{StaticResource StrongFont}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="16,11,16,9" />
+        <Setter Property="MinHeight" Value="44" />
+      </Style>
+      <Style x:Key="Leaf" TargetType="RadioButton">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="MinHeight" Value="42" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="UseSystemFocusVisuals" Value="True" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RadioButton">
+              <Border x:Name="Back" Background="Transparent" BorderBrush="{StaticResource Ink}" BorderThickness="0,0,0,2" Padding="8,11,8,8">
+                <VisualStateManager.VisualStateGroups>
+                  <VisualStateGroup x:Name="CheckStates">
+                    <VisualState x:Name="Checked">
+                      <VisualState.Setters>
+                        <Setter Target="Back.Background" Value="{StaticResource Ink}" />
+                        <Setter Target="Words.Foreground" Value="{StaticResource Paper}" />
+                      </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Unchecked" />
+                    <VisualState x:Name="Indeterminate" />
+                  </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                <ContentPresenter x:Name="Words" Content="{TemplateBinding Content}" FontFamily="{StaticResource StrongFont}" FontSize="15" Foreground="{StaticResource Ink}" HorizontalAlignment="Center" />
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

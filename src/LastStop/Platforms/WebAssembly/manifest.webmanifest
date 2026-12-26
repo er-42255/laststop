@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "LastStop",
+  "display": "standalone",
+  "name": "LastStop",
+  "short_name": "LastStop",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

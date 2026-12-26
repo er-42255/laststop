@@ -1,0 +1,172 @@
+<Page x:Class="LastStop.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:v="using:LastStop.Views"
+      xmlns:m="using:LastStop.ViewModels"
+      Background="{StaticResource Paper}">
+  <Grid>
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup>
+        <VisualState x:Name="Wide">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="940" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="SideColumn.Width" Value="384" />
+            <Setter Target="MapRow.Height" Value="*" />
+            <Setter Target="SideRow.Height" Value="0" />
+            <Setter Target="Side.(Grid.Row)" Value="1" />
+            <Setter Target="Side.(Grid.Column)" Value="1" />
+            <Setter Target="Board.(Grid.ColumnSpan)" Value="2" />
+            <Setter Target="Board.Padding" Value="26,18,26,14" />
+            <Setter Target="SignText.FontSize" Value="38" />
+            <Setter Target="SignText.LineHeight" Value="44" />
+            <Setter Target="Buttons.(Grid.Row)" Value="0" />
+            <Setter Target="Buttons.(Grid.Column)" Value="1" />
+            <Setter Target="Buttons.Margin" Value="0" />
+            <Setter Target="StopButton.Content" Value="Back to the plan" />
+            <Setter Target="Map.Margin" Value="8,8,0,8" />
+          </VisualState.Setters>
+        </VisualState>
+        <VisualState x:Name="Narrow" />
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition x:Name="SideColumn" Width="0" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition x:Name="MapRow" Height="300" />
+      <RowDefinition x:Name="SideRow" Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- The sign over the platform -->
+    <Grid x:Name="Board" Background="{StaticResource Ink}" Padding="16,14,16,12" ColumnSpacing="20">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+      <StackPanel VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Ellipse Width="24" Height="24" Fill="{x:Bind Vm.SignInk, Mode=OneWay}" Margin="0,0,0,4" Visibility="{x:Bind Vm.Running, Mode=OneWay}" />
+          <TextBlock x:Name="SignText" Text="{x:Bind Vm.Sign, Mode=OneWay}" FontFamily="{StaticResource BlackFont}" FontSize="24" LineHeight="30" Foreground="{StaticResource OnSign}"
+                     AutomationProperties.AutomationId="Sign" AutomationProperties.LiveSetting="Assertive" />
+        </StackPanel>
+        <TextBlock Text="{x:Bind Vm.UnderSign, Mode=OneWay}" Style="{StaticResource Body}" FontSize="16" Foreground="{StaticResource OnSignSoft}" AutomationProperties.AutomationId="UnderSign" />
+        <TextBlock Text="{x:Bind Vm.News, Mode=OneWay}" Style="{StaticResource Strong}" FontSize="16" Foreground="{StaticResource Amber}" Visibility="{x:Bind Filled(Vm.News), Mode=OneWay}" AutomationProperties.AutomationId="News" AutomationProperties.LiveSetting="Polite" />
+      </StackPanel>
+      <StackPanel x:Name="Buttons" Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0" VerticalAlignment="Center">
+        <Button Content="{x:Bind Vm.RehearseWord, Mode=OneWay}" Command="{x:Bind Vm.RehearseCommand}" Style="{StaticResource OnBlack}" Visibility="{x:Bind Vm.NotCooking, Mode=OneWay}" AutomationProperties.AutomationId="Rehearse" />
+        <Button Content="Start cooking" Command="{x:Bind Vm.CookCommand}" Style="{StaticResource Go}" Visibility="{x:Bind Vm.Planning, Mode=OneWay}" AutomationProperties.AutomationId="Cook" />
+        <Button Content="5 min late" Command="{x:Bind Vm.LateCommand}" Style="{StaticResource Go}" Visibility="{x:Bind Vm.Running, Mode=OneWay}" AutomationProperties.AutomationId="Late" />
+        <Button x:Name="StopButton" Content="Stop" Command="{x:Bind Vm.StopCommand}" Style="{StaticResource OnBlack}" Visibility="{x:Bind Vm.Running, Mode=OneWay}" AutomationProperties.AutomationId="Stop" />
+      </StackPanel>
+    </Grid>
+
+    <Grid x:Name="MapHands" Grid.Row="1" Background="Transparent">
+      <v:MapCanvas x:Name="Map" AutomationProperties.AutomationId="Map" AutomationProperties.Name="The evening as a transit map: one line for each dish, moving between counter, hob, oven and rest until dinner. Left and right arrows look at another minute." />
+    </Grid>
+
+    <Grid x:Name="Side" Grid.Row="2" BorderBrush="{StaticResource Rule}" BorderThickness="1,1,0,0">
+      <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+      <Grid Padding="16,8,16,0">
+        <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+        <RadioButton x:Name="TimesLeaf" GroupName="Leaves" Content="Times" IsChecked="True" Checked="OnLeaf" Style="{StaticResource Leaf}" AutomationProperties.AutomationId="TimesLeaf" />
+        <RadioButton x:Name="DishesLeaf" Grid.Column="1" GroupName="Leaves" Content="Dishes" Checked="OnLeaf" Style="{StaticResource Leaf}" AutomationProperties.AutomationId="DishesLeaf" />
+        <RadioButton x:Name="KitchenLeaf" Grid.Column="2" GroupName="Leaves" Content="Kitchen" Checked="OnLeaf" Style="{StaticResource Leaf}" AutomationProperties.AutomationId="KitchenLeaf" />
+        <RadioButton x:Name="ShareLeaf" Grid.Column="3" GroupName="Leaves" Content="Send" Checked="OnLeaf" Style="{StaticResource Leaf}" AutomationProperties.AutomationId="ShareLeaf" />
+      </Grid>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <Grid Padding="16,14,16,28">
+
+          <!-- What happens when -->
+          <ItemsControl x:Name="TimesPage" ItemsSource="{x:Bind Vm.Rows, Mode=OneWay}" AutomationProperties.AutomationId="Times">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="m:Row">
+                <Grid ColumnSpacing="10" Opacity="{x:Bind Fade}" MinHeight="30">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                  <TextBlock Text="{x:Bind Time}" Style="{StaticResource Strong}" VerticalAlignment="Center" />
+                  <Ellipse Grid.Column="1" Width="12" Height="12" Fill="{x:Bind Ink}" Margin="0,0,0,3" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" VerticalAlignment="Center" TextWrapping="Wrap" FontFamily="{StaticResource ContentControlThemeFontFamily}" FontSize="16" Foreground="{StaticResource Ink}"><Run Text="{x:Bind What}" FontWeight="{x:Bind Weight}" /><Run Text="  " /><Run Text="{x:Bind Dish}" Foreground="{StaticResource Grey}" /></TextBlock>
+                  <TextBlock Grid.Column="3" Text="{x:Bind Long}" Style="{StaticResource Body}" FontSize="16" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- What is being cooked -->
+          <StackPanel x:Name="DishesPage" Visibility="Collapsed">
+            <StackPanel Spacing="12" Visibility="{x:Bind Vm.HasNoDish, Mode=OneWay}">
+              <ItemsControl ItemsSource="{x:Bind Vm.Courses, Mode=OneWay}" AutomationProperties.AutomationId="Courses">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="m:Course">
+                    <Button Tag="{x:Bind Index}" Click="OnCourse" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" Padding="0,8" AutomationProperties.Name="{x:Bind Name}">
+                      <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="22" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <Ellipse Width="22" Height="22" Fill="{x:Bind Ink}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1">
+                          <TextBlock Text="{x:Bind Name}" Style="{StaticResource Strong}" FontSize="17" />
+                          <TextBlock Text="{x:Bind About}" Style="{StaticResource Body}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Text="Change" Style="{StaticResource Body}" VerticalAlignment="Center" />
+                      </Grid>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button x:Name="AddButton" Content="Add a dish" Style="{StaticResource Go}" AutomationProperties.AutomationId="Add">
+                <Button.Flyout><MenuFlyout x:Name="Cookbook" /></Button.Flyout>
+              </Button>
+            </StackPanel>
+            <StackPanel Spacing="10" Visibility="{x:Bind Vm.HasDish, Mode=OneWay}">
+              <TextBox Header="Dish" Text="{x:Bind Vm.DishName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.AutomationId="DishName" />
+              <TextBox Header="Steps, one to a line" Text="{x:Bind Vm.Steps, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="150" AutomationProperties.AutomationId="Steps" />
+              <TextBlock Text="{x:Bind Vm.Problem, Mode=OneWay}" Style="{StaticResource Strong}" Foreground="{StaticResource Red}" Visibility="{x:Bind Filled(Vm.Problem), Mode=OneWay}" AutomationProperties.AutomationId="Problem" AutomationProperties.LiveSetting="Polite" />
+              <TextBlock Style="{StaticResource Body}" Text="Write it the way a recipe does: “Roast, 50 min, oven 200”. A step with no oven, hob or waiting in it needs your hands. Add “stay” if you have to stand over a pan." />
+              <TextBlock Text="{x:Bind Vm.KeepsWord, Mode=OneWay}" Style="{StaticResource Strong}" Margin="0,6,0,0" />
+              <Slider Minimum="0" Maximum="120" StepFrequency="1" Value="{x:Bind Vm.Keeps, Mode=TwoWay}" IsThumbToolTipEnabled="False" AutomationProperties.Name="Minutes this dish can wait" AutomationProperties.AutomationId="Keeps" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="All dishes" Command="{x:Bind Vm.BackCommand}" Style="{StaticResource Go}" AutomationProperties.AutomationId="AllDishes" />
+                <Button Content="Remove" Command="{x:Bind Vm.RemoveCommand}" Style="{StaticResource Plain}" MinHeight="44" AutomationProperties.AutomationId="Remove" />
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- When, and with what -->
+          <StackPanel x:Name="KitchenPage" Spacing="14" Visibility="Collapsed">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Big}"><Run Text="Dinner at " /><Run Text="{x:Bind Vm.DinnerWord, Mode=OneWay}" /></TextBlock>
+              <Slider Minimum="660" Maximum="1320" StepFrequency="5" Value="{x:Bind Vm.DinnerSlide, Mode=TwoWay}" IsThumbToolTipEnabled="False" AutomationProperties.Name="Dinner time" AutomationProperties.AutomationId="Dinner" />
+            </StackPanel>
+            <TextBlock Text="{x:Bind Vm.Help, Mode=OneWay}" Style="{StaticResource Strong}" Visibility="{x:Bind Vm.HasHelp, Mode=OneWay}" AutomationProperties.AutomationId="Help" />
+            <NumberBox Header="People cooking" Minimum="1" Maximum="4" Value="{x:Bind Vm.Cooks, Mode=TwoWay}" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="Cooks" />
+            <NumberBox Header="Dishes the oven holds at once" Minimum="1" Maximum="4" Value="{x:Bind Vm.Shelves, Mode=TwoWay}" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="Shelves" />
+            <NumberBox Header="Burners" Minimum="1" Maximum="6" Value="{x:Bind Vm.Burners, Mode=TwoWay}" SpinButtonPlacementMode="Inline" AutomationProperties.AutomationId="Burners" />
+            <TextBlock Text="Start from" Style="{StaticResource Big}" Margin="0,8,0,0" />
+            <Grid ColumnSpacing="8" RowSpacing="8">
+              <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+              <Button Content="Sunday roast" Click="OnMenu" Style="{StaticResource Plain}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="Menu0" />
+              <Button Grid.Column="1" Content="Salmon for two" Click="OnMenu" Style="{StaticResource Plain}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="Menu1" />
+              <Button Grid.Row="1" Content="Thanksgiving" Click="OnMenu" Style="{StaticResource Plain}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="Menu2" />
+              <Button Grid.Row="1" Grid.Column="1" Content="Curry night" Click="OnMenu" Style="{StaticResource Plain}" HorizontalAlignment="Stretch" AutomationProperties.AutomationId="Menu3" />
+            </Grid>
+          </StackPanel>
+
+          <!-- Pass it on -->
+          <StackPanel x:Name="SharePage" Spacing="12" Visibility="Collapsed">
+            <TextBlock Style="{StaticResource Body}" Text="The link holds the whole menu: every dish, every step and the time you eat." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Copy link" Click="OnCopy" Style="{StaticResource Go}" AutomationProperties.AutomationId="Copy" />
+              <Button Content="Open what I pasted" Click="OnOpen" Style="{StaticResource Plain}" MinHeight="44" AutomationProperties.AutomationId="Open" />
+            </StackPanel>
+            <TextBox x:Name="LinkBox" PlaceholderText="Paste a link here" AutomationProperties.Name="Menu link" AutomationProperties.AutomationId="LinkBox" />
+            <TextBlock Text="{x:Bind Vm.Shared, Mode=OneWay}" Style="{StaticResource Strong}" Visibility="{x:Bind Filled(Vm.Shared), Mode=OneWay}" />
+            <TextBlock Text="What it assumes" Style="{StaticResource Big}" Margin="0,12,0,0" />
+            <TextBlock Style="{StaticResource Body}" Text="One pair of hands does one thing at a time. The oven takes 15 minutes to heat and 10 to change, and two dishes share it when they want the same heat within 10 degrees." />
+            <TextBlock Style="{StaticResource Body}" Text="It plans times, not food safety. Check that meat is cooked through with a thermometer, whatever the clock says." />
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Page>
